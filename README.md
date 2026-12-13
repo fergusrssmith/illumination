@@ -162,6 +162,33 @@ Set `ILLUMINATION_PORT` to use a different port.
 
 The defaults describe the Enfield Monitor 5 4D survey (8 streamers of 2,800 m at 100 m separation, push-reverse undershoot, two sources), with line filters and observer-log valid ranges for that survey. For any other survey, set the spread with the flags above and use `--line-filters none`.
 
+### Public data for the Enfield M5 example
+
+The navigation and survey reports used to build this tool are published on the NOPTA public portal, [NOPIMS Surveys](https://public.neats.nopta.gov.au/nopims/surveys) (search the Surveys tab for `Enfield`).
+
+| | |
+|---|---|
+| **Survey ID** | `ENO0555871` |
+| **Survey** | Enfield M5 4D and Cimatti 3D MSS |
+| **Titleholder / contractor** | Woodside Energy Ltd / SeaBird Exploration |
+| **Source vessel** | Aquila Explorer |
+| **Acquired** | 28/12/2010 to 12/01/2011, permit WA-271-P, Northern Carnarvon Basin |
+
+Items used (all under *Survey Data* and *Reports* for that survey):
+
+| Item ID | Type | What it gave the tool |
+|---|---|---|
+| `P00688521` | Navigation: P1/90 ASCII 8000/80 (51 files, sequences 1-53), 19.81 MB | Source positions for every shot. Pass the zip as `--p190 P00688521.zip`. The headers state GDA94 / UTM zone 50S. |
+| `P00688523` | Observer logs, 602 KB | Valid shot ranges per line and feather (the `OBS_VALID` table) |
+| `P00688524` | Operations report: acquisition report, 44.6 MB | Streamer spread, offsets, shot interval and source separation (the `ACQ` table) |
+| `P00688525` | Processing report: final processing report, 218.5 MB | Which lines were processed (all Enfield passes plus four Cimatti sail lines) |
+| `P00688522` | Field tape listing, 31 KB | Line and tape inventory |
+| `P00599650` | Interpretive report: 2011 Cimatti 3D and Enfield Monitor 5 (M5) Seismic Interpretation Report, 10.3 MB | Background only; not used in the calculations |
+
+Only `P00688521` is needed to run the tool. The others document where the spread and line filters came from.
+
+Not part of this record: the velocity cube and target horizon in the original study came from a separate, older RokDoc project. They are likely from the same survey area, but that link has not been checked against the NOPIMS record, so the example here uses a synthetic cube. To repeat the work on real data, use any interval-velocity cube and horizon on the same coordinates (GDA94 / MGA zone 50S for these shots). The survey record also holds SEG-D field tapes (for example `P00688710`, line `W10EN51150P1`, 12 GB each), which may help if you want real receiver geometry; they are large and were not used here.
+
 A P1/90 file holds positions for one vessel. A source vessel's file has `S` (source) records but no `R` (receiver) records, so the receivers are **modelled** around each shot, not read from navigation. A streamer vessel's P1/90 or the pre-stack trace headers would give real receiver positions.
 
 ## Method and assumptions
