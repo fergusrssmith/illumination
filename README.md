@@ -187,7 +187,9 @@ Items used (all under *Survey Data* and *Reports* for that survey):
 
 Only `P00688521` is needed to run the tool. The downloaded zip contains 51 `.nav` files plus `P00688521.idx`, `.log` and `.md5`, which hold no source records, so the tool passes over them. The others document where the spread and line filters came from.
 
-Not part of this record: the velocity cube and target horizon in the original study came from a separate, older RokDoc project. They are likely from the same survey area, but that link has not been checked against the NOPIMS record, so the example here uses a synthetic cube. To repeat the work on real data, use any interval-velocity cube and horizon on the same coordinates (GDA94 / MGA zone 50S for these shots). The survey's *Survey Data* list has 53 items in total, and none of them is a receiver or streamer-vessel P1/90:
+**Repeating the workflow.** The shot navigation (`P00688521`) and the processed SEG-Y (`P00692129`) are public on NOPIMS, so the workflow can be repeated from them. The tool also needs an interval-velocity cube and a target horizon on the same coordinates (GDA94 / MGA zone 50S for these shots), which you supply; the example here uses a synthetic cube. The processed SEG-Y can feed the optional `--seismic` checks and a comparison against measured angle stacks, provided it is in the same domain as your horizon: `--seismic` expects a TWT volume.
+
+The survey's *Survey Data* list has 53 items in total, and none of them is a receiver or streamer-vessel P1/90:
 
 | Items | What they are |
 |---|---|
