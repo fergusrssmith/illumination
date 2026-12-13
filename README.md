@@ -187,7 +187,15 @@ Items used (all under *Survey Data* and *Reports* for that survey):
 
 Only `P00688521` is needed to run the tool. The downloaded zip contains 51 `.nav` files plus `P00688521.idx`, `.log` and `.md5`, which hold no source records, so the tool passes over them. The others document where the spread and line filters came from.
 
-Not part of this record: the velocity cube and target horizon in the original study came from a separate, older RokDoc project. They are likely from the same survey area, but that link has not been checked against the NOPIMS record, so the example here uses a synthetic cube. To repeat the work on real data, use any interval-velocity cube and horizon on the same coordinates (GDA94 / MGA zone 50S for these shots). The survey record also holds SEG-D field tapes (for example `P00688710`, line `W10EN51150P1`, 12 GB each), which may help if you want real receiver geometry; they are large and were not used here.
+Not part of this record: the velocity cube and target horizon in the original study came from a separate, older RokDoc project. They are likely from the same survey area, but that link has not been checked against the NOPIMS record, so the example here uses a synthetic cube. To repeat the work on real data, use any interval-velocity cube and horizon on the same coordinates (GDA94 / MGA zone 50S for these shots). The survey's *Survey Data* list has 53 items in total, and none of them is a receiver or streamer-vessel P1/90:
+
+| Items | What they are |
+|---|---|
+| `P00688521` | The source-vessel P1/90 navigation used here |
+| `P00688710` to `P00689030` (51 items) | SEG-D field tapes, one per line pass (28 Enfield `W10EN...` and 23 Cimatti `W10CMT...` lines), about 544 GB in total |
+| `P00692129` | Processed seismic, 8.34 GB SEG-Y: PSDM full stack, final PSDM angle stacks (full, near, mid, far, ultra-far) and AVO products (intercept, gradient, goodness of fit) |
+
+The field tapes are the only items that might carry real receiver geometry. They are large and were not opened here, so the receivers stay modelled. The processed item is the natural place to compare predicted illumination with measured far and near amplitude.
 
 A P1/90 file holds positions for one vessel. A source vessel's file has `S` (source) records but no `R` (receiver) records, so the receivers are **modelled** around each shot, not read from navigation. A streamer vessel's P1/90 or the pre-stack trace headers would give real receiver positions.
 
