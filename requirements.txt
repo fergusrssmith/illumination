@@ -1,0 +1,7 @@
+numpy
+scipy
+matplotlib
+# optional: faster / more complete SEG-Y reading (a built-in numpy reader is used if absent)
+# segyio
+# optional: HDF5 velocity cubes
+# h5py

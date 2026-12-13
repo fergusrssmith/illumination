@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+# generated demo data and run outputs
+demo_data/
+results/
+*.npy
+*.npz
+# local app working folder and anything survey-related
+illumination_app_jobs/
+*.sgy
+*.segy
+*.nav
+*.las
+*.zip
