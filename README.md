@@ -164,7 +164,7 @@ The defaults describe the Enfield Monitor 5 4D survey (8 streamers of 2,800 m at
 
 ### Public data for the Enfield M5 example
 
-The navigation and survey reports used to build this tool are published on the NOPTA public portal, [NOPIMS Surveys](https://public.neats.nopta.gov.au/nopims/surveys) (search the Surveys tab for `Enfield`).
+Any UKOOA P1/90 source navigation will work; the Enfield M5 files below are the worked example. They are published on the NOPTA public portal, [NOPIMS Surveys](https://public.neats.nopta.gov.au/nopims/surveys) (search the Surveys tab for `Enfield`).
 
 | | |
 |---|---|
@@ -185,7 +185,7 @@ Items used (all under *Survey Data* and *Reports* for that survey):
 | `P00688522` | Field tape listing, 31 KB | Line and tape inventory |
 | `P00599650` | Interpretive report: 2011 Cimatti 3D and Enfield Monitor 5 (M5) Seismic Interpretation Report, 10.3 MB | Background only; not used in the calculations |
 
-Only `P00688521` is needed to run the tool. The others document where the spread and line filters came from.
+Only `P00688521` is needed to run the tool. The downloaded zip contains 51 `.nav` files plus `P00688521.idx`, `.log` and `.md5`, which the tool ignores. The others document where the spread and line filters came from.
 
 Not part of this record: the velocity cube and target horizon in the original study came from a separate, older RokDoc project. They are likely from the same survey area, but that link has not been checked against the NOPIMS record, so the example here uses a synthetic cube. To repeat the work on real data, use any interval-velocity cube and horizon on the same coordinates (GDA94 / MGA zone 50S for these shots). The survey record also holds SEG-D field tapes (for example `P00688710`, line `W10EN51150P1`, 12 GB each), which may help if you want real receiver geometry; they are large and were not used here.
 
